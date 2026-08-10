@@ -7,9 +7,9 @@ synopsis:      Converts integers to lists of digits and back.
 description:   Converts integers to lists of digits and back.
 license:       BSD3
 license-file:  LICENSE
-copyright:     (c) 2009-2016 Henry Bucklow, Charlie Harvey, 2023 Dan Dart
-author:        Henry Bucklow, Dan Dart
-maintainer:    cabal@dandart.co.uk
+copyright:     (c) 2009-2016 Henry Bucklow, Charlie Harvey, 2023 Ember Dart
+author:        Henry Bucklow, Ember Dart
+maintainer:    cabal@emberdart.co.uk
 tested-with:   GHC ==9.2.6
 
 library
@@ -32,4 +32,4 @@ test-suite digits-test
 
 source-repository head
   type:     git
-  location: https://github.com/danwdart/hs-digits.git
+  location: https://github.com/emberdart/hs-digits.git
