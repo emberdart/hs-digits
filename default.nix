@@ -1,7 +1,7 @@
 {
   nixpkgs ? import <nixpkgs> {},
   compiler ? "ghc910",
-  haskell-tools ? import (builtins.fetchTarball "https://github.com/emberdart/haskell-tools/archive/master.tar.gz") {
+  haskell-tools ? import (builtins.fetchTarball "https://github.com/emberdart/haskell-tools/archive/haskell-updates.tar.gz") {
     nixpkgs = nixpkgs;
     compiler = compiler;
   }
