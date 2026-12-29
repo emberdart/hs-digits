@@ -1,3 +1,10 @@
+-- | Convert an integer to a list of digits in a given base and back.
+-- For example, @digits 10 120@ gives @[1,2,0]@, 'digitsRev' gives
+-- @[0,2,1]@ for the same inputs, and @unDigits 10 [1,2,0]@ gives @120@.
+--
+-- If the base may be zero or negative, use 'mDigits' or 'mDigitsRev'.
+-- They return 'Nothing' in that case, while 'digits' and 'digitsRev'
+-- raise an error.
 module Data.Digits (mDigits, digits, mDigitsRev, digitsRev, unDigits) where
 
 import Data.List  (genericTake)
@@ -32,8 +39,8 @@ mDigits base i = reverse <$> mDigitsRev base i
 --   Throws an error if given a zero or negative base.
 digitsRev ∷ Integral n
     ⇒ n   -- ^ The base to use.
-    → n   -- ^ The number to convert to digit from.
-    → [n] -- ^ The digits of the number in list from, in reverse.
+    → n   -- ^ The number to convert to digit form.
+    → [n] -- ^ The digits of the number, least significant first.
 digitsRev base = fromJust . mDigitsRev base
 
 -- | Returns the digits of a positive integer as a list.
@@ -41,7 +48,7 @@ digitsRev base = fromJust . mDigitsRev base
 digits ∷ Integral n
     ⇒ n   -- ^ The base to use (typically 10).
     → n   -- ^ The number to convert to digit form.
-    → [n] -- ^ Either Nothing or the digits of the number in list form.
+    → [n] -- ^ The digits of the number, most significant first.
 digits base = reverse . digitsRev base
 
 -- | Takes a list of digits, and converts them back into a positive integer.
